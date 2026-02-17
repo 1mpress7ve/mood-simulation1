@@ -4,8 +4,8 @@ public class MoodSimulation {
         
         // Объекты из исходного текста
         System.out.println("📚 ОБЪЕКТЫ ИЗ ТЕКСТА:");
-        Character.River strangeRiver = new Character.River("Река Странная");
-        Character.Monument monument = new Character.Monument("цилиндрической формы памятник", "Змеиного надгробия");
+        River strangeRiver = new River("Река Странная");
+        Monument monument = new Monument("цилиндрической формы памятник", "Змеиного надгробия");
         
         System.out.println(strangeRiver.describe());
         System.out.println(monument.describe());

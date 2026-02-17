@@ -49,17 +49,10 @@ public class Character {
         }
     }
 
-    public void interactWith(River river) {
-        System.out.println("\n🔍 Взаимодействие с рекой:");
-        river.interact(this);
-        encounteredElements.add(river.getName());
-        System.out.println("🗺️ Всего объектов в истории: " + encounteredElements.size());
-    }
-
-    public void interactWith(Monument monument) {
-        System.out.println("\n🔍 Взаимодействие с памятником:");
-        monument.interact(this);
-        encounteredElements.add(monument.getName());
+    public void interactWith(EnvironmentElement element) {
+        System.out.println("\n🔍 Взаимодействие с объектом из текста:");
+        element.interact(this);
+        encounteredElements.add(element.describe());
         System.out.println("🗺️ Всего объектов в истории: " + encounteredElements.size());
     }
 
@@ -93,49 +86,5 @@ public class Character {
     @Override
     public String toString() {
         return "вес=" + weight + ", высота=" + altitude + ", настроение=" + getMood();
-    }
-
-    static class River {
-        private final String name;
-        
-        public River(String name) {
-            this.name = name;
-        }
-        
-        public String getName() {
-            return name;
-        }
-        
-        public String describe() {
-            return "Широкая река " + name + ", когда-то прокладывавшая себе дорогу через предгорья";
-        }
-        
-        public void interact(Character character) {
-            System.out.println("🌊 " + describe());
-            character.changeAltitude(-20);
-        }
-    }
-    
-    static class Monument {
-        private final String name;
-        private final String description;
-        
-        public Monument(String name, String description) {
-            this.name = name;
-            this.description = description;
-        }
-        
-        public String getName() {
-            return name;
-        }
-        
-        public String describe() {
-            return "Грандиозный " + name + " в виде " + description;
-        }
-        
-        public void interact(Character character) {
-            System.out.println("🪦 " + describe());
-            character.setState(new HappyState());
-        }
     }
 }
